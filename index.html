@@ -1,0 +1,533 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans,sans-serif);color:var(--color-text-primary);background:transparent;font-size:13px}
+.wrap{max-width:680px;margin:0 auto;padding:10px}
+.nav{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:14px}
+.nb{padding:5px 11px;border-radius:20px;cursor:pointer;font-size:11px;font-weight:500;border:1px solid var(--color-border-secondary);background:var(--color-background-secondary);color:var(--color-text-secondary);transition:all .18s}
+.nb.on{background:#6A3DB8;color:#EDE8FF;border-color:#6A3DB8}
+.card{border-radius:12px;border:1px solid var(--color-border-tertiary);overflow:hidden;background:var(--color-background-secondary)}
+.hdr{padding:11px 15px;border-bottom:1px solid var(--color-border-tertiary);display:flex;align-items:center;gap:10px;background:var(--color-background-primary)}
+.hico{width:38px;height:38px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;background:var(--color-background-secondary);border:1px solid var(--color-border-tertiary)}
+.htxt{flex:1}
+.hname{font-size:14px;font-weight:500}
+.hsub{font-size:11px;color:var(--color-text-secondary);margin-top:1px}
+.dbadge{padding:2px 8px;border-radius:10px;font-size:10px;font-weight:500}
+.d1{background:#EAF3DE;color:#27500A}.d2{background:#FAEEDA;color:#633806}.d3{background:#FCEBEB;color:#791F1F}
+.body{padding:11px 14px;display:flex;flex-direction:column;gap:11px}
+.stabs{display:flex;gap:4px;flex-wrap:wrap}
+.stab{padding:3px 9px;border-radius:14px;cursor:pointer;font-size:11px;border:1px solid var(--color-border-secondary);background:transparent;color:var(--color-text-secondary);transition:all .15s}
+.stab.on{background:#6A3DB8;color:#EDE8FF;border-color:#6A3DB8}
+.slabel{font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:.05em;color:var(--color-text-tertiary);margin-bottom:5px}
+.mlist{display:flex;flex-direction:column;gap:4px}
+.mitem{display:flex;gap:7px;align-items:flex-start;padding:6px 8px;border-radius:7px;background:var(--color-background-primary);border:1px solid var(--color-border-tertiary);font-size:11px;line-height:1.5}
+.mdot{width:7px;height:7px;border-radius:50%;flex-shrink:0;margin-top:3px}
+.dr{background:#E24B4A}.dam{background:#EF9F27}.dg{background:#639922}.db{background:#378ADD}.dp{background:#7F77DD}.dt{background:#1D9E75}.do{background:#E8834A}
+.tip{padding:8px 10px;border-radius:7px;background:#EDE8FF55;border:1px solid #6A3DB844;font-size:11px;color:var(--color-text-secondary);line-height:1.5}
+.warn{padding:7px 9px;border-radius:7px;background:#FAEEDA55;border:1px solid #EF9F2744;font-size:11px;color:var(--color-text-secondary);line-height:1.5;margin-top:3px}
+.danger{padding:7px 9px;border-radius:7px;background:#FCEBEB55;border:1px solid #E24B4A44;font-size:11px;color:var(--color-text-secondary);line-height:1.5;margin-top:3px}
+.statrow{display:flex;gap:7px;flex-wrap:wrap}
+.stat{flex:1;min-width:70px;background:var(--color-background-primary);border:1px solid var(--color-border-tertiary);border-radius:7px;padding:7px 8px;text-align:center}
+.sval{font-size:14px;font-weight:500}
+.slbl2{font-size:10px;color:var(--color-text-secondary);margin-top:1px}
+.rolebadges{display:flex;gap:4px;flex-wrap:wrap}
+.rbadge{padding:2px 7px;border-radius:7px;font-size:10px;font-weight:500}
+.rtank{background:#E6F1FB;color:#0C447C}.rheal{background:#EAF3DE;color:#27500A}.rdps{background:#FCEBEB;color:#791F1F}.rlock{background:#EDE8FF;color:#3C3489}.rhunt{background:#FAEEDA;color:#633806}.rmage{background:#E8F4FF;color:#1255AA}
+.mapbox{width:100%;border-radius:8px;border:1px solid var(--color-border-tertiary);overflow:hidden;background:var(--color-background-primary)}
+.legend{display:flex;gap:10px;flex-wrap:wrap;padding:6px 10px;border-top:1px solid var(--color-border-tertiary)}
+.li{display:flex;align-items:center;gap:4px}
+.lc{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+</style>
+
+<div class="wrap">
+<div class="nav">
+  <button class="nb on" onclick="show(0)">1. Al'ar</button>
+  <button class="nb" onclick="show(1)">2. Void Reaver</button>
+  <button class="nb" onclick="show(2)">3. Solarian</button>
+  <button class="nb" onclick="show(3)">4. Kael'thas</button>
+</div>
+<div id="content"></div>
+</div>
+
+<script>
+const MAPS = {
+0:`<svg viewBox="0 0 460 360" width="100%" xmlns="http://www.w3.org/2000/svg">
+  <rect width="460" height="360" fill="#110800"/>
+  <ellipse cx="230" cy="180" rx="160" ry="148" fill="#1e0d00" stroke="#5a2800" stroke-width="1.5"/>
+  <text x="230" y="12" text-anchor="middle" fill="#ffaa44" font-size="9" font-weight="500">Salle d'Al'ar — Phase 1 : 5 Perchoirs</text>
+  <!-- Perchoirs -->
+  <rect x="196" y="22" width="68" height="24" rx="5" fill="#2a1400" stroke="#EF9F27" stroke-width="1.5"/>
+  <text x="230" y="33" text-anchor="middle" fill="#ffcc66" font-size="9" font-weight="500">Perchoir N</text>
+  <text x="230" y="42" text-anchor="middle" fill="#EF9F27" font-size="8">Plateforme 1</text>
+  <rect x="30" y="90" width="68" height="24" rx="5" fill="#2a1400" stroke="#EF9F27" stroke-width="1.5"/>
+  <text x="64" y="101" text-anchor="middle" fill="#ffcc66" font-size="9" font-weight="500">Perchoir NO</text>
+  <text x="64" y="110" text-anchor="middle" fill="#EF9F27" font-size="8">Plateforme 2</text>
+  <rect x="362" y="90" width="68" height="24" rx="5" fill="#2a1400" stroke="#EF9F27" stroke-width="1.5"/>
+  <text x="396" y="101" text-anchor="middle" fill="#ffcc66" font-size="9" font-weight="500">Perchoir NE</text>
+  <text x="396" y="110" text-anchor="middle" fill="#EF9F27" font-size="8">Plateforme 3</text>
+  <rect x="30" y="248" width="68" height="24" rx="5" fill="#2a1400" stroke="#EF9F27" stroke-width="1.5"/>
+  <text x="64" y="259" text-anchor="middle" fill="#ffcc66" font-size="9" font-weight="500">Perchoir SO</text>
+  <text x="64" y="268" text-anchor="middle" fill="#EF9F27" font-size="8">Plateforme 4</text>
+  <rect x="362" y="248" width="68" height="24" rx="5" fill="#2a1400" stroke="#EF9F27" stroke-width="1.5"/>
+  <text x="396" y="259" text-anchor="middle" fill="#ffcc66" font-size="9" font-weight="500">Perchoir SE</text>
+  <text x="396" y="268" text-anchor="middle" fill="#EF9F27" font-size="8">Plateforme 5</text>
+  <!-- Al'ar center P2 -->
+  <circle cx="230" cy="180" r="26" fill="#3a1500" stroke="#ff6600" stroke-width="2"/>
+  <text x="230" y="177" text-anchor="middle" fill="#ffaa44" font-size="9" font-weight="500">AL'AR</text>
+  <text x="230" y="188" text-anchor="middle" fill="#ff8822" font-size="8">Phase 2 centre</text>
+  <!-- Tanks P1 sur perchoirs -->
+  <circle cx="230" cy="60" r="8" fill="#1a0a2a" stroke="#534AB7" stroke-width="1.5"/>
+  <text x="230" y="63" text-anchor="middle" fill="#c8c0ff" font-size="7">T1</text>
+  <circle cx="64" cy="135" r="8" fill="#1a0a2a" stroke="#534AB7" stroke-width="1.5"/>
+  <text x="64" y="138" text-anchor="middle" fill="#c8c0ff" font-size="7">T2</text>
+  <circle cx="396" cy="135" r="8" fill="#1a0a2a" stroke="#534AB7" stroke-width="1.5"/>
+  <text x="396" y="138" text-anchor="middle" fill="#c8c0ff" font-size="7">T3</text>
+  <circle cx="64" cy="237" r="8" fill="#1a0a2a" stroke="#534AB7" stroke-width="1.5"/>
+  <text x="64" y="240" text-anchor="middle" fill="#c8c0ff" font-size="7">T4</text>
+  <circle cx="396" cy="237" r="8" fill="#1a0a2a" stroke="#534AB7" stroke-width="1.5"/>
+  <text x="396" y="240" text-anchor="middle" fill="#c8c0ff" font-size="7">T5</text>
+  <!-- DPS/raid au centre bas P1 -->
+  <rect x="165" y="290" width="130" height="36" rx="6" fill="#1a1000" stroke="#639922" stroke-width="1.2"/>
+  <text x="230" y="305" text-anchor="middle" fill="#a4d46a" font-size="9" font-weight="500">DPS Ranged + Healers</text>
+  <text x="230" y="318" text-anchor="middle" fill="#7ab842" font-size="8">centre bas — portée max</text>
+  <!-- Tank P2 -->
+  <rect x="165" y="130" width="130" height="26" rx="5" fill="#2a0a0a" stroke="#E24B4A" stroke-width="1.5"/>
+  <text x="230" y="141" text-anchor="middle" fill="#f4a0a0" font-size="9" font-weight="500">MT Phase 2</text>
+  <text x="230" y="149" text-anchor="middle" fill="#E24B4A" font-size="8">tank sous Al'ar quand il descend</text>
+  <!-- Fleches rotation perchoir -->
+  <path d="M230 46 Q290 100 396 127" fill="none" stroke="#EF9F2766" stroke-width="1" stroke-dasharray="4 3" marker-end="url(#ya0)"/>
+  <path d="M396 143 Q396 190 396 229" fill="none" stroke="#EF9F2766" stroke-width="1" stroke-dasharray="4 3" marker-end="url(#ya0)"/>
+  <text x="330" y="185" fill="#EF9F27" font-size="8">rotation</text>
+  <text x="330" y="194" fill="#EF9F27" font-size="8">Al'ar</text>
+  <defs>
+    <marker id="ya0" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="#EF9F27" stroke-width="1.5"/></marker>
+  </defs>
+</svg>`,
+
+1:`<svg viewBox="0 0 460 340" width="100%" xmlns="http://www.w3.org/2000/svg">
+  <rect width="460" height="340" fill="#04060d"/>
+  <ellipse cx="230" cy="170" rx="155" ry="140" fill="#07091a" stroke="#151540" stroke-width="1.5"/>
+  <text x="230" y="12" text-anchor="middle" fill="#8888ff" font-size="9" font-weight="500">Salle de Void Reaver — Tank and Spank circulaire</text>
+  <!-- Void Reaver -->
+  <circle cx="230" cy="160" r="30" fill="#0d0d2a" stroke="#4444aa" stroke-width="2"/>
+  <text x="230" y="157" text-anchor="middle" fill="#aaaaff" font-size="9" font-weight="500">VOID REAVER</text>
+  <text x="230" y="168" text-anchor="middle" fill="#6666cc" font-size="8">face au mur N</text>
+  <!-- MT position -->
+  <rect x="196" y="24" width="68" height="24" rx="5" fill="#0a0a2a" stroke="#E24B4A" stroke-width="1.5"/>
+  <text x="230" y="35" text-anchor="middle" fill="#f4a0a0" font-size="9" font-weight="500">Main Tank</text>
+  <text x="230" y="44" text-anchor="middle" fill="#E24B4A" font-size="8">face au mur nord</text>
+  <!-- OT backup -->
+  <rect x="196" y="60" width="68" height="20" rx="4" fill="#0a0a2a" stroke="#E24B4A" stroke-width="1"/>
+  <text x="230" y="73" text-anchor="middle" fill="#f4a0a0" font-size="8">OT backup aggro</text>
+  <!-- Melee derriere -->
+  <ellipse cx="230" cy="185" rx="38" ry="18" fill="#1a0a0a" stroke="#E24B4A" stroke-width="1" stroke-dasharray="3 2"/>
+  <text x="230" y="183" text-anchor="middle" fill="#f4a0a0" font-size="8">Melee DPS</text>
+  <text x="230" y="192" text-anchor="middle" fill="#cc5555" font-size="7">derrière boss</text>
+  <!-- Ranged spread autour -->
+  <circle cx="100" cy="130" r="7" fill="#1a2a0a" stroke="#639922" stroke-width="1.2"/>
+  <text x="100" y="133" text-anchor="middle" fill="#a4d46a" font-size="7">R</text>
+  <circle cx="80" cy="200" r="7" fill="#1a2a0a" stroke="#639922" stroke-width="1.2"/>
+  <text x="80" y="203" text-anchor="middle" fill="#a4d46a" font-size="7">R</text>
+  <circle cx="140" cy="265" r="7" fill="#1a2a0a" stroke="#639922" stroke-width="1.2"/>
+  <text x="140" y="268" text-anchor="middle" fill="#a4d46a" font-size="7">R</text>
+  <circle cx="230" cy="285" r="7" fill="#1a2a0a" stroke="#639922" stroke-width="1.2"/>
+  <text x="230" y="288" text-anchor="middle" fill="#a4d46a" font-size="7">R</text>
+  <circle cx="320" cy="265" r="7" fill="#1a2a0a" stroke="#639922" stroke-width="1.2"/>
+  <text x="320" y="268" text-anchor="middle" fill="#a4d46a" font-size="7">R</text>
+  <circle cx="380" cy="200" r="7" fill="#1a2a0a" stroke="#639922" stroke-width="1.2"/>
+  <text x="380" y="203" text-anchor="middle" fill="#a4d46a" font-size="7">R</text>
+  <circle cx="360" cy="130" r="7" fill="#1a2a0a" stroke="#639922" stroke-width="1.2"/>
+  <text x="360" y="133" text-anchor="middle" fill="#a4d46a" font-size="7">R</text>
+  <!-- Pounding zone -->
+  <circle cx="230" cy="160" r="85" fill="none" stroke="#7F77DD" stroke-width="1" stroke-dasharray="5 3" opacity="0.5"/>
+  <text x="380" y="140" fill="#7F77DD" font-size="8">zone Pounding</text>
+  <!-- Arcane orbs -->
+  <circle cx="140" cy="155" r="9" fill="#220044" stroke="#9944ff" stroke-width="1.5"/>
+  <text x="140" y="158" text-anchor="middle" fill="#cc88ff" font-size="7">Orbe</text>
+  <circle cx="300" cy="240" r="9" fill="#220044" stroke="#9944ff" stroke-width="1.5"/>
+  <text x="300" y="243" text-anchor="middle" fill="#cc88ff" font-size="7">Orbe</text>
+  <text x="50" y="165" fill="#9944ff" font-size="8">Arcane Orbs</text>
+  <text x="50" y="174" fill="#9944ff" font-size="8">EVITER</text>
+  <!-- Healers -->
+  <rect x="165" y="290" width="130" height="30" rx="5" fill="#0a1a0a" stroke="#1D9E75" stroke-width="1.2"/>
+  <text x="230" y="305" text-anchor="middle" fill="#5DCAA5" font-size="9" font-weight="500">Healers groupés</text>
+  <text x="230" y="315" text-anchor="middle" fill="#1D9E75" font-size="8">portée max, hors LoS orbes</text>
+</svg>`,
+
+2:`<svg viewBox="0 0 460 360" width="100%" xmlns="http://www.w3.org/2000/svg">
+  <rect width="460" height="360" fill="#0a0011"/>
+  <ellipse cx="230" cy="180" rx="155" ry="148" fill="#110020" stroke="#330055" stroke-width="1.5"/>
+  <text x="230" y="12" text-anchor="middle" fill="#cc88ff" font-size="9" font-weight="500">Salle de Solarian — 3 Phases distinctes</text>
+  <!-- Solarian centre -->
+  <circle cx="230" cy="170" r="24" fill="#1a0033" stroke="#8844cc" stroke-width="2"/>
+  <text x="230" y="167" text-anchor="middle" fill="#cc88ff" font-size="9" font-weight="500">SOLARIAN</text>
+  <text x="230" y="178" text-anchor="middle" fill="#8844cc" font-size="8">forme humaine</text>
+  <!-- MT position -->
+  <rect x="196" y="22" width="68" height="24" rx="5" fill="#0a0020" stroke="#E24B4A" stroke-width="1.5"/>
+  <text x="230" y="33" text-anchor="middle" fill="#f4a0a0" font-size="9" font-weight="500">Main Tank</text>
+  <text x="230" y="42" text-anchor="middle" fill="#E24B4A" font-size="8">dos au mur nord</text>
+  <!-- Raid spread -->
+  <text x="50" y="160" fill="#639922" font-size="8" font-weight="500">Ranged SPREAD</text>
+  <text x="50" y="170" fill="#639922" font-size="8">10m entre chacun</text>
+  <circle cx="100" cy="140" r="6" fill="#0a1a0a" stroke="#639922" stroke-width="1"/>
+  <text x="100" y="143" text-anchor="middle" fill="#a4d46a" font-size="7">R</text>
+  <circle cx="80" cy="200" r="6" fill="#0a1a0a" stroke="#639922" stroke-width="1"/>
+  <text x="80" y="203" text-anchor="middle" fill="#a4d46a" font-size="7">R</text>
+  <circle cx="120" cy="250" r="6" fill="#0a1a0a" stroke="#639922" stroke-width="1"/>
+  <text x="120" y="253" text-anchor="middle" fill="#a4d46a" font-size="7">R</text>
+  <circle cx="360" cy="140" r="6" fill="#0a1a0a" stroke="#639922" stroke-width="1"/>
+  <text x="360" y="143" text-anchor="middle" fill="#a4d46a" font-size="7">R</text>
+  <circle cx="380" cy="200" r="6" fill="#0a1a0a" stroke="#639922" stroke-width="1"/>
+  <text x="380" y="203" text-anchor="middle" fill="#a4d46a" font-size="7">R</text>
+  <circle cx="340" cy="250" r="6" fill="#0a1a0a" stroke="#639922" stroke-width="1"/>
+  <text x="340" y="253" text-anchor="middle" fill="#a4d46a" font-size="7">R</text>
+  <!-- Wrath of Elune zone -->
+  <circle cx="230" cy="170" r="90" fill="none" stroke="#EF9F27" stroke-width="1" stroke-dasharray="5 4" opacity="0.4"/>
+  <text x="230" y="80" text-anchor="middle" fill="#EF9F27" font-size="8">zone Wrath of Elune — BOUGER</text>
+  <!-- Zone add spawn -->
+  <rect x="50" y="280" width="110" height="36" rx="5" fill="#1a0033" stroke="#8844cc" stroke-width="1"/>
+  <text x="105" y="295" text-anchor="middle" fill="#cc88ff" font-size="8" font-weight="500">Adds — forme Naaru</text>
+  <text x="105" y="306" text-anchor="middle" fill="#8844cc" font-size="7">spawn périodique</text>
+  <text x="105" y="315" text-anchor="middle" fill="#8844cc" font-size="7">CC + burst</text>
+  <!-- Phase Naaru -->
+  <rect x="300" y="280" width="110" height="36" rx="5" fill="#330011" stroke="#E24B4A" stroke-width="1"/>
+  <text x="355" y="295" text-anchor="middle" fill="#f4a0a0" font-size="8" font-weight="500">Phase Naaru</text>
+  <text x="355" y="306" text-anchor="middle" fill="#E24B4A" font-size="7">Solarian géante</text>
+  <text x="355" y="315" text-anchor="middle" fill="#cc5555" font-size="7">kite + dispel arcane</text>
+  <!-- Healers -->
+  <rect x="176" y="310" width="108" height="26" rx="5" fill="#0a1a0a" stroke="#1D9E75" stroke-width="1"/>
+  <text x="230" y="321" text-anchor="middle" fill="#5DCAA5" font-size="8" font-weight="500">Healers — zone centrale</text>
+  <text x="230" y="330" text-anchor="middle" fill="#1D9E75" font-size="7">prêts à dispel Arcane Madness</text>
+  <!-- Arcane madness arrow -->
+  <circle cx="200" cy="220" r="10" fill="#220044" stroke="#9944ff" stroke-width="1.5"/>
+  <text x="200" y="218" text-anchor="middle" fill="#cc88ff" font-size="7">A.M.</text>
+  <text x="200" y="226" text-anchor="middle" fill="#cc88ff" font-size="7">dispel</text>
+  <path d="M200 210 L215 185" stroke="#9944ff" stroke-width="0.8" stroke-dasharray="2 2" marker-end="url(#pa2)"/>
+  <defs>
+    <marker id="pa2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="#9944ff" stroke-width="1.5"/></marker>
+  </defs>
+</svg>`,
+
+3:`<svg viewBox="0 0 460 400" width="100%" xmlns="http://www.w3.org/2000/svg">
+  <rect width="460" height="400" fill="#060010"/>
+  <rect x="20" y="20" width="420" height="360" rx="14" fill="#0b0020" stroke="#2a0055" stroke-width="1.5"/>
+  <text x="230" y="12" text-anchor="middle" fill="#cc88ff" font-size="9" font-weight="500">Trône de Kael'thas — Phase 1 à 5</text>
+  <!-- Kael centre (phases finales) -->
+  <circle cx="230" cy="210" r="22" fill="#1a0033" stroke="#cc44ff" stroke-width="2"/>
+  <text x="230" y="207" text-anchor="middle" fill="#ee88ff" font-size="9" font-weight="500">KAEL'THAS</text>
+  <text x="230" y="218" text-anchor="middle" fill="#9944cc" font-size="7">phases 3-5</text>
+  <!-- P1 — 4 conseillers -->
+  <rect x="40" y="60" width="88" height="36" rx="6" fill="#0e1a2a" stroke="#378ADD" stroke-width="1.5"/>
+  <text x="84" y="75" text-anchor="middle" fill="#85B7EB" font-size="9" font-weight="500">Telonicus</text>
+  <text x="84" y="86" text-anchor="middle" fill="#378ADD" font-size="7">tuer en 2e</text>
+  <circle cx="84" cy="60" r="7" fill="#378ADD" stroke="#185FA5" stroke-width="1"/>
+  <text x="84" y="63" text-anchor="middle" fill="#fff" font-size="7" font-weight="700">2</text>
+  <rect x="332" y="60" width="88" height="36" rx="6" fill="#2a0e0a" stroke="#E24B4A" stroke-width="1.5"/>
+  <text x="376" y="75" text-anchor="middle" fill="#f4a0a0" font-size="9" font-weight="500">Sanguinar</text>
+  <text x="376" y="86" text-anchor="middle" fill="#E24B4A" font-size="7">tuer en 1er</text>
+  <circle cx="376" cy="60" r="7" fill="#E24B4A" stroke="#A32D2D" stroke-width="1"/>
+  <text x="376" y="63" text-anchor="middle" fill="#fff" font-size="7" font-weight="700">1</text>
+  <rect x="40" y="310" width="88" height="36" rx="6" fill="#0a2a0a" stroke="#639922" stroke-width="1.5"/>
+  <text x="84" y="325" text-anchor="middle" fill="#a4d46a" font-size="9" font-weight="500">Capernian</text>
+  <text x="84" y="336" text-anchor="middle" fill="#639922" font-size="7">tuer en 4e</text>
+  <circle cx="84" cy="310" r="7" fill="#639922" stroke="#3B6D11" stroke-width="1"/>
+  <text x="84" y="313" text-anchor="middle" fill="#fff" font-size="7" font-weight="700">4</text>
+  <rect x="332" y="310" width="88" height="36" rx="6" fill="#1a1a00" stroke="#EF9F27" stroke-width="1.5"/>
+  <text x="376" y="325" text-anchor="middle" fill="#ffdd88" font-size="9" font-weight="500">Thaladred</text>
+  <text x="376" y="336" text-anchor="middle" fill="#EF9F27" font-size="7">tuer en 3e</text>
+  <circle cx="376" cy="310" r="7" fill="#EF9F27" stroke="#BA7517" stroke-width="1"/>
+  <text x="376" y="313" text-anchor="middle" fill="#2a1500" font-size="7" font-weight="700">3</text>
+  <!-- P2 — Armes légendaires -->
+  <rect x="155" y="50" width="150" height="28" rx="5" fill="#1a1000" stroke="#EF9F27" stroke-width="1"/>
+  <text x="230" y="62" text-anchor="middle" fill="#ffcc66" font-size="8" font-weight="500">P2 — 7 Armes légendaires</text>
+  <text x="230" y="72" text-anchor="middle" fill="#EF9F27" font-size="7">tank + tuer avant P3</text>
+  <!-- MT + OT positions -->
+  <rect x="155" y="153" width="150" height="28" rx="5" fill="#0a0020" stroke="#E24B4A" stroke-width="1.5"/>
+  <text x="230" y="164" text-anchor="middle" fill="#f4a0a0" font-size="9" font-weight="500">MT + OT backup</text>
+  <text x="230" y="173" text-anchor="middle" fill="#E24B4A" font-size="7">zones P3 et P5</text>
+  <!-- P4 Phénix -->
+  <circle cx="120" cy="210" r="18" fill="#2a1000" stroke="#ff6600" stroke-width="1.5"/>
+  <text x="120" y="207" text-anchor="middle" fill="#ffaa44" font-size="8" font-weight="500">Phénix</text>
+  <text x="120" y="216" text-anchor="middle" fill="#ff6600" font-size="7">P4 — tuer</text>
+  <!-- Nether Beam P5 -->
+  <circle cx="340" cy="210" r="18" fill="#1a0033" stroke="#9944ff" stroke-width="1.5"/>
+  <text x="340" y="207" text-anchor="middle" fill="#cc88ff" font-size="8" font-weight="500">Nether</text>
+  <text x="340" y="216" text-anchor="middle" fill="#9944ff" font-size="7">P5 — spread</text>
+  <!-- DPS ranged -->
+  <rect x="155" y="280" width="150" height="28" rx="5" fill="#0a1a0a" stroke="#639922" stroke-width="1"/>
+  <text x="230" y="291" text-anchor="middle" fill="#a4d46a" font-size="8" font-weight="500">DPS Ranged + Healers</text>
+  <text x="230" y="300" text-anchor="middle" fill="#639922" font-size="7">centre, portée max Kael</text>
+  <!-- Arrows kill order -->
+  <path d="M376 78 Q340 130 270 200" fill="none" stroke="#E24B4A55" stroke-width="1" stroke-dasharray="3 2" marker-end="url(#ra5)"/>
+  <path d="M84 78 Q100 130 190 200" fill="none" stroke="#37ADD255" stroke-width="1" stroke-dasharray="3 2" marker-end="url(#ba5)"/>
+  <defs>
+    <marker id="ra5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="#E24B4A" stroke-width="1.5"/></marker>
+    <marker id="ba5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="#378ADD" stroke-width="1.5"/></marker>
+  </defs>
+</svg>`
+};
+
+const LEGENDS = [
+  [{c:"#EF9F27",l:"5 Perchoirs P1"},{c:"#534AB7",l:"Tanks perchoir"},{c:"#E24B4A",l:"MT Phase 2"},{c:"#639922",l:"DPS/Healers centre"}],
+  [{c:"#E24B4A",l:"Main Tank"},{c:"#639922",l:"Ranged spread"},{c:"#7F77DD",l:"Zone Pounding"},{c:"#9944ff",l:"Arcane Orbs (éviter)"}],
+  [{c:"#E24B4A",l:"Main Tank"},{c:"#639922",l:"Ranged spread"},{c:"#EF9F27",l:"Zone Wrath of Elune"},{c:"#9944ff",l:"Arcane Madness (dispel)"}],
+  [{c:"#E24B4A",l:"Sanguinar (1er)"},{c:"#378ADD",l:"Telonicus (2e)"},{c:"#EF9F27",l:"Thaladred (3e)"},{c:"#639922",l:"Capernian (4e)"}]
+];
+
+const DATA = [
+{
+  name:"Al'ar, Phénix de Feu",sub:"Boss 1 · Nid du Phénix",ico:"🔥",diff:2,dlabel:"Modéré",
+  stats:[{v:"5",l:"Perchoirs P1"},{v:"2",l:"Tanks P1"},{v:"~50%",l:"Déclencheur P2"},{v:"1",l:"Résurrection auto"}],
+  roles:[{c:"rtank",t:"2+ Tanks P1"},{c:"rheal",t:"6-7 Healers"},{c:"rdps",t:"Ranged prioritaire"},{c:"rmage",t:"DPS Feu évités"}],
+  tabs:["Général","Phase 1 — Perchoirs","Phase 2 — Combat au sol","Résurrection","Adds & Ember"],
+  tc:[
+    {title:"Structure du combat",
+     items:[
+      {c:"db",t:"Phase 1 : Al'ar vole entre 5 perchoirs en hauteur. Le raid DPS depuis le bas, des tanks sur chaque perchoir."},
+      {c:"dr",t:"Phase 2 : Al'ar descend au sol à ~50% PV. Un tank principal l'aggro au centre. DPS burst total."},
+      {c:"dam",t:"À 0 PV : Al'ar meurt et renaît automatiquement de ses cendres. La vraie mort vient après la phase de résurrection."},
+      {c:"dg",t:"Les ranged DPS dominent ce combat — les melee perdent du temps à courir d'un perchoir à l'autre."},
+      {c:"dp",t:"Résistance au feu recommandée pour le MT et les joueurs proches en Phase 2."}
+     ],
+     tip:"Ne jamais utiliser de sorts de Feu sur Al'ar — il les absorbe et les utilise pour se soigner. Arcane, Nature, Ombre uniquement."},
+    {title:"Phase 1 — Combat aérien",
+     items:[
+      {c:"dam",t:"Al'ar vole de perchoir en perchoir dans un ordre semi-fixe (N → NE → SE → SO → NO). Durée ~30s par perchoir."},
+      {c:"dr",t:"Un tank sur chaque perchoir actif — il prend les Flame Buffet (stacks de feu). OT swap dès 5 stacks."},
+      {c:"dg",t:"Flame Quills : AoE feu en cone depuis le perchoir. Les joueurs AU SOL ne sont pas touchés — rester au bas."},
+      {c:"db",t:"Les ranged DPS et healers restent au centre de la salle, portée max vers le perchoir actif d'Al'ar."},
+      {c:"dp",t:"Meteor : Al'ar lance un météore sur un joueur aléatoire. S'éloigner de la zone rouge immédiatement."}
+     ],
+     warn:"Ne jamais monter sur les perchoirs sauf les tanks assignés. Les melee DPS attendent qu'Al'ar descende en Phase 2."},
+    {title:"Phase 2 — Combat au sol",
+     items:[
+      {c:"dr",t:"Al'ar atterrit au centre. Le MT l'aggro immédiatement. Les melee DPS peuvent enfin attaquer."},
+      {c:"dam",t:"Dive Bomb : Al'ar s'envole brièvement et plonge sur une cible. La zone d'impact fait 8000+ dégâts AoE. FUIR la zone rouge."},
+      {c:"dg",t:"Flame Patch : laisse des zones de feu persistantes au sol. Ne jamais se tenir sur ces zones."},
+      {c:"db",t:"Flame Buffet continue : le MT accumule des stacks. Un OT doit prendre le relais à 4-5 stacks."},
+      {c:"dp",t:"BL/Héroïsme dès le début de la Phase 2. Tuer Al'ar aussi vite que possible avant la phase de résurrection."}
+     ],
+     danger:"Dive Bomb sur un healer = healers pas remplacés pendant la résurrection. Assigner des DPS à kite les Flame Patches."},
+    {title:"Résurrection — après la mort d'Al'ar",
+     items:[
+      {c:"dp",t:"À 0 PV : Al'ar explose (8000 dégâts AoE) puis se transforme en oeuf de cendre. TOUT LE RAID recule à 20 mètres."},
+      {c:"dr",t:"L'oeuf éclot et Al'ar renaît à 100% PV. Le MT doit taunt IMMÉDIATEMENT dès le spawn."},
+      {c:"dam",t:"Pendant la résurrection (~10 sec) : les Embers d'Al'ar qui sont encore en vie doivent être tués en priorité."},
+      {c:"dg",t:"Si l'oeuf n'est pas ininterrompu, Al'ar renaît avec tous ses PV. Certains guilds 'interrompent' la renaissance via CC (impossible — c'est un event scripté)."},
+      {c:"db",t:"Les healers doivent être à pleine capacité pour la renaissance — Al'ar repart en Phase 2 immédiatement."}
+     ],
+     tip:"L'explosion de mort d'Al'ar est inévitable. Les healers pré-castent des AoE heal avant la mort pour absorber les 8000 dégâts."},
+    {title:"Adds — Embers of Al'ar",
+     items:[
+      {c:"dr",t:"Embers of Al'ar : petits élémentaires de feu qui spawns périodiquement pendant les deux phases."},
+      {c:"dam",t:"Les Embers fonçent sur des joueurs aléatoires et explosent à l'impact. Tuer avant qu'ils arrivent."},
+      {c:"dg",t:"Les hunters et mages sont idéaux pour kite et burst les Embers avant qu'ils atteignent leur cible."},
+      {c:"db",t:"En Phase 1 : 2 DPS dédiés aux Embers. En Phase 2 : tous les DPS restants après le boss les gèrent."},
+      {c:"dp",t:"Ne jamais laisser un Ember survivre pendant la résurrection — il sera encore là quand Al'ar renaît."}
+     ],
+     warn:"Les Embers font des dégâts de Feu — inutile de tenter de les soigner avec des absorptions de feu, ce sont des dégâts directs."}
+  ]
+},
+{
+  name:"Void Reaver",sub:"Boss 2 · Salle de l'Annihilateur",ico:"🤖",diff:1,dlabel:"Accessible",
+  stats:[{v:"~18k",l:"Pounding AoE"},{v:"2",l:"Tanks requis"},{v:"8m",l:"Portée Orbes"},{v:"~6min",l:"Durée"}],
+  roles:[{c:"rtank",t:"2 Tanks rotation"},{c:"rheal",t:"6-7 Healers"},{c:"rdps",t:"Ranged spread 8m"},{c:"rmage",t:"Melee limités"}],
+  tabs:["Général","Pounding — mécanique clé","Arcane Orbs","Rotation de tanks","Positionnement"],
+  tc:[
+    {title:"Combat simple mais brutal",
+     items:[
+      {c:"db",t:"Void Reaver est un boss tank-and-spank avec deux mécaniques principales : Pounding (AoE) et Arcane Orbs."},
+      {c:"dr",t:"Pounding : AoE massive autour du boss. Tout le raid hors des 8 mètres. Seuls les tanks absorbent."},
+      {c:"dam",t:"Arcane Orbs : boules arcane qui volent vers des joueurs aléatoires. Esquiver en permanence."},
+      {c:"dg",t:"Le combat favorise fortement les ranged DPS — les melee sont limités car ils doivent reculer à chaque Pounding."},
+      {c:"dp",t:"Rotation de 2 tanks : Void Reaver pose un debuff de réduction d'armor. L'OT swap toutes les ~30 secondes."}
+     ],
+     tip:"Positionner Void Reaver face au mur nord. Tout le raid derrière et autour à 8+ mètres. Simple mais létal si ignoré."},
+    {title:"Pounding — éviter à tout prix",
+     items:[
+      {c:"dr",t:"Pounding : AoE infligeant ~18 000 dégâts physiques sur tous les joueurs dans un rayon de 8 mètres."},
+      {c:"dam",t:"Timer ~15 secondes entre chaque Pounding. DBM/BigWigs calle 5 secondes avant — reculer dès l'alerte."},
+      {c:"dg",t:"Les melee DOIVENT reculer à chaque Pounding. Même 1 seconde de retard = mort quasi certaine à leur niveau de PV."},
+      {c:"db",t:"Les ranged maintiennent une distance de 8+ mètres EN PERMANENCE — ils ne s'approchent jamais."},
+      {c:"dp",t:"Les tanks encaissent le Pounding avec leurs cooldowns défensifs. Ils ne reculent pas — ils absorbent."}
+     ],
+     danger:"Pounding = mort instantanée pour tout joueur non-tank dans la zone. Aucune exception. 18 000 dégâts physiques non réductibles."},
+    {title:"Arcane Orbs — esquive constante",
+     items:[
+      {c:"dp",t:"Arcane Orbs : 3-4 orbes arcane lancées vers des joueurs aléatoires. Vitesse de déplacement lente."},
+      {c:"dr",t:"Les orbes font environ 8000 dégâts arcane d'impact + silence de 3 secondes. Silence = plus de soins."},
+      {c:"dam",t:"Esquiver en se déplaçant latéralement. L'orbe suit la cible mais lentement — quelques pas suffisent."},
+      {c:"dg",t:"Ne jamais se mettre derrière un autre joueur pour esquiver — l'orbe le touchera à votre place."},
+      {c:"db",t:"Les healers doivent anticiper les orbes sur eux-mêmes et pre-caster des sorts avant le silence."}
+     ],
+     warn:"Un silence de 3s sur un healer principal pendant une phase de Pounding peut entraîner la mort du tank."},
+    {title:"Rotation de tanks",
+     items:[
+      {c:"dr",t:"Void Reaver applique un debuff Corrosive Spit sur le tank actif : réduit l'armor de 25% par stack, max 5 stacks."},
+      {c:"dam",t:"À 3-4 stacks : l'OT taunt et reprend l'aggro. Le MT attend que ses stacks expirent (~30 sec)."},
+      {c:"dg",t:"Coordination via /ra ou vocal : 'Swap tank' — les deux tanks doivent être synchronisés."},
+      {c:"db",t:"Le tank qui attend doit rester à portée de soin mais hors de la zone de Pounding."},
+      {c:"dp",t:"Utiliser des macros de taunt avec countdown. Un swap raté = tank avec 5 stacks = mort certaine."}
+     ],
+     tip:"Assigner un healer dédié par tank. Le healer de backup suit les stacks et alerte pour le swap."},
+    {title:"Positionnement optimal",
+     items:[
+      {c:"dr",t:"Void Reaver face au mur nord. Le MT entre le boss et le mur — knockback contre le mur, immobile."},
+      {c:"dam",t:"Tout le raid en arc de cercle derrière le boss, spread de 8+ mètres les uns des autres (Arcane Orbs)."},
+      {c:"dg",t:"Les healers groupés en arc loin du boss — portée max, hors de la zone de Pounding."},
+      {c:"db",t:"Les melee : derrière le boss, 8 mètres. Ils DPS en sprint entre deux Poundings (~12 sec de window)."},
+      {c:"dp",t:"L'OT se positionne à 180° du MT — prêt à taunt depuis sa position sans avoir à se déplacer."}
+     ],
+     tip:"Débuter le combat avec un marqueur au sol (skull) pour Void Reaver. Tous les ranged visent autour du marqueur à 10 mètres."}
+  ]
+},
+{
+  name:"Grande Astromancienne Solarian",sub:"Boss 3 · Observatoire Arcane",ico:"✨",diff:2,dlabel:"Modéré",
+  stats:[{v:"3",l:"Phases distinctes"},{v:"10m",l:"Spread requis"},{v:"~45s",l:"Timer Naaru form"},{v:"4",l:"Adds à CC"}],
+  roles:[{c:"rtank",t:"1 MT + OT Adds"},{c:"rheal",t:"5-6 Healers"},{c:"rdps",t:"Spread 10m obligatoire"},{c:"rmage",t:"CC Adds Naaru"}],
+  tabs:["Général","Phase Humaine","Adds Naaru","Phase Naaru géante","Arcane Madness"],
+  tc:[
+    {title:"Combat en trois phases",
+     items:[
+      {c:"db",t:"Phase Humaine : Solarian combat en forme normale. Mécaniques de spread et de mouvement."},
+      {c:"dr",t:"Phase Adds : Solarian téléporte + invoque 4 adds Naaru. Les tuer rapidement avant le retour."},
+      {c:"dam",t:"Phase Naaru : Solarian se transforme en Naaru géante — puissante, doit être kitée et débuffée."},
+      {c:"dg",t:"Ces 3 phases s'alternent tout au long du combat. Durée totale ~6-7 minutes."},
+      {c:"dp",t:"Le spread à 10 mètres est obligatoire EN PERMANENCE — Wrath of Elune enchaîne des cibles proches."}
+     ],
+     tip:"L'Arcane Madness est la mécanique la plus surprenante — toujours avoir des dispellers prêts à réagir en moins de 2 secondes."},
+    {title:"Phase Humaine — mécaniques de base",
+     items:[
+      {c:"dr",t:"Wrath of Elune : rayon arcane qui rebondit entre des joueurs à moins de 10 mètres. Spread impératif."},
+      {c:"dam",t:"Arcane Missiles : canal de missiles arcane sur le tank. Interruptible — Shaman/Rogue/Warrior interrompent en rotation."},
+      {c:"dg",t:"Le tank positionne Solarian dos au mur nord. Tous les DPS derrière, spread de 10 mètres."},
+      {c:"db",t:"Les healers se placent à 10 mètres les uns des autres en arc de cercle — hors de portée de Wrath of Elune."},
+      {c:"dp",t:"Solarian téléporte aléatoirement toutes les ~45 secondes et invoque ses adds — transition vers Phase Adds."}
+     ],
+     warn:"Un seul joueur trop proche = Wrath of Elune qui rebondit sur 5-6 personnes = deaths en cascade."},
+    {title:"Adds Naaru — gestion rapide",
+     items:[
+      {c:"dr",t:"Solarian invoque 4 Naaru adds. Elle devient invulnérable pendant cette phase."},
+      {c:"dam",t:"Les Naaru ont des sorts puissants de Lumière. Interrompre en rotation — assigner un interrupteur par Naaru."},
+      {c:"dg",t:"CC les Naaru non-prioritaires : Sheep, Shackle Undead (si undead), Banish. Focus un par un."},
+      {c:"db",t:"Un OT ou Warrior tank l'add le plus dangereux pendant que le reste est CC ou burst en focus."},
+      {c:"dp",t:"Dès que les 4 adds sont morts : Solarian réapparaît. MT reprend l'aggro immédiatement."}
+     ],
+     tip:"Assigner les CC avant le pull. Mage = Sheep sur Add 1, Prêtre = Shackle sur Add 2, Warlock = Banish sur Add 3, DPS = focus Add 4."},
+    {title:"Phase Naaru géante",
+     items:[
+      {c:"dp",t:"Solarian se transforme en Naaru géante environ toutes les 2 phases d'adds. Elle est massivement plus forte."},
+      {c:"dr",t:"Holy Ground : AoE Lumière autour d'elle. Ne JAMAIS rester sous la Naaru. Kiter à portée de soin."},
+      {c:"dam",t:"Light of Solarian : sort puissant de Lumière. Interrompre si possible. Les healers burst soignent le tank."},
+      {c:"dg",t:"Le MT kite la Naaru en reculant pendant que les ranged DPS continuent. Les healers suivent à distance."},
+      {c:"db",t:"Cette phase dure ~30-40 secondes avant que Solarian revienne en forme humaine."}
+     ],
+     danger:"Holy Ground sous la Naaru géante tue les joueurs en 3-4 secondes. Le MT ne s'arrête jamais pendant cette phase."},
+    {title:"Arcane Madness — mécanique surprise",
+     items:[
+      {c:"dr",t:"Arcane Madness : debuff arcane aléatoire sur un joueur. Ce joueur attaque ses alliés pendant 10 secondes."},
+      {c:"dam",t:"Le joueur MC doit être immédiatement dispellé par un Prêtre (Dispel Magic) ou Paladin (Cleanse)."},
+      {c:"dg",t:"Assigner 2-3 dispellers en veille permanente. Dès qu'Arcane Madness apparaît sur les barres, dispel IMMÉDIAT."},
+      {c:"db",t:"Si le MC n'est pas dispellé en 2 secondes, isoler le joueur MC (le kite) pour protéger les healers."},
+      {c:"dp",t:"Les joueurs en MC gardent leur gear et capacités — un guerrier MC en berserker peut one-shot des casters."}
+     ],
+     danger:"MC non dispellé sur un healer = healer qui soigne les ennemis pendant 10 secondes = wipe probable."}
+  ]
+},
+{
+  name:"Kael'thas Soleilleur",sub:"Boss final · Salle du Trône",ico:"👑",diff:3,dlabel:"Difficile",
+  stats:[{v:"5",l:"Phases distinctes"},{v:"4",l:"Conseillers P1"},{v:"7",l:"Armes légendaires P2"},{v:"~15min",l:"Durée totale"}],
+  roles:[{c:"rtank",t:"4+ Tanks"},{c:"rheal",t:"8-9 Healers"},{c:"rdps",t:"CC + Interrupteurs"},{c:"rlock",t:"Démonistes MC"}],
+  tabs:["Vue générale","Phase 1 — Conseillers","Phase 2 — Armes","Phase 3-4 — Kael & Phénix","Phase 5 — Kill final"],
+  tc:[
+    {title:"Le combat le plus long et complexe de TBC",
+     items:[
+      {c:"db",t:"Phase 1 : tuer les 4 Conseillers dans l'ordre. Phase 2 : tanker 7 armes légendaires. Phase 3 : Kael'thas apparaît."},
+      {c:"dr",t:"Phase 4 : Kael invoque un Phénix. Phase 5 : Kael utilise tous ses pouvoirs. Kill à 50% PV environ."},
+      {c:"dam",t:"Entre chaque phase, un bref repos de quelques secondes — en profiter pour se repositionner et rebuff."},
+      {c:"dg",t:"Ce combat teste toutes les compétences du raid : CC, interrupts, tanking multi-cibles, DPS priorité."},
+      {c:"dp",t:"Durée totale estimée : 12-15 minutes sur un premier kill. Gestion du mana des healers critique."}
+     ],
+     tip:"Briefing obligatoire de 10 minutes. Assigner : tanks des conseillers, CC des armes, interrupteurs Kael, killers Phénix."},
+    {title:"Phase 1 — Les 4 Conseillers",
+     items:[
+      {c:"dr",t:"Ordre de kill : Sanguinar → Telonicus → Thaladred → Capernian. Tuer dans cet ordre précis."},
+      {c:"dam",t:"Sanguinar (1er) : crier War Stomp — interrompre en priorité. Tank face au mur. AoE feu autour de lui."},
+      {c:"dg",t:"Telonicus (2e) : lance des bombes sur des joueurs aléatoires. S'éloigner de 5 mètres des autres en permanence."},
+      {c:"db",t:"Thaladred (3e) : focus et attaque le joueur qu'il regarde (GAZING). Le joueur ciblé doit fuir immédiatement vers un OT."},
+      {c:"dp",t:"Capernian (4e) : Conflagration — sort de feu qui doit être interrompu en rotation (kick, Counterspell, Earth Shock)."}
+     ],
+     danger:"Thaladred tue en quelques secondes le joueur qu'il fixe si personne ne le protège. Un OT doit être prêt à l'intercepter à tout moment."},
+    {title:"Phase 2 — 7 Armes légendaires",
+     items:[
+      {c:"dp",t:"Les 7 armes légendaires des conseillers tombent au sol et prennent vie. Elles attaquent le raid."},
+      {c:"dr",t:"Un tank par arme — 7 tanks nécessaires (ou 4-5 avec des OTs qui gèrent 2 armes légères)."},
+      {c:"dam",t:"Certaines armes peuvent être CC : Banish (élémentaires), Sheep (humanoïdes). CC en priorité."},
+      {c:"dg",t:"Les armes les plus dangereuses : Infinity Blade (tank principal), Cosmic Infuser (healeur), Verdant Sphere (caster)."},
+      {c:"db",t:"DPS burst les armes les plus dangereuses d'abord. Tuer toutes les armes avant la fin de la phase."},
+      {c:"dp",t:"Les armes tuées lâchent leur pouvoir — les joueurs désignés les ramassent pour les utiliser en P3."}
+     ],
+     tip:"Pré-assigner qui ramasse quelle arme. Le Paladin prend Infinity Blade, le Prêtre prend Cosmic Infuser, etc."},
+    {title:"Phase 3 & 4 — Kael'thas et Phénix",
+     items:[
+      {c:"dr",t:"Phase 3 : Kael'thas apparaît. Immune pendant quelques secondes — le tank le positionne face au mur."},
+      {c:"dam",t:"Pyroblast : sort de feu massif de Kael. Interrompre ABSOLUMENT avec tous les interrupteurs disponibles."},
+      {c:"dg",t:"Nether Beam : frappe 3 joueurs aléatoires. Les healers soignent ces cibles en burst immédiatement."},
+      {c:"db",t:"Phase 4 (vers 50%) : Kael invoque Al'ar le Phénix. Le Phénix doit être tué IMMÉDIATEMENT."},
+      {c:"dp",t:"Phénix mort : devient un oeuf. Tuer l'oeuf avant qu'il éclote — sinon le Phénix renaît à 100% PV."}
+     ],
+     danger:"Si le Phénix renaît, Kael a un bouclier de protection temporaire ET le Phénix attaque. Double problème = wipe quasi certain."},
+    {title:"Phase 5 — Kill final",
+     items:[
+      {c:"dr",t:"Kael utilise toutes ses mécaniques simultanément. Gravity Lapse : tout le monde flotte dans les airs."},
+      {c:"dam",t:"Pendant Gravity Lapse : Kael lance des Nether Beams et des Shock Barriers. Les joueurs sont désemparés."},
+      {c:"dg",t:"Pyroblast continue — interrompre en rotation. Les interrupteurs gardent leurs cooldowns pour cette phase."},
+      {c:"db",t:"Gravity Lapse dure ~30 secondes. Après : tout le monde tombe. Les healers soignent l'impact de chute."},
+      {c:"dp",t:"Kael meurt à ~15-20% PV (event scripté — il s'envole et fait un monologue). Kill visuel déclenché par script."}
+     ],
+     tip:"Phase 5 : économiser Héroïsme/BL pour ici. Tuer Kael le plus vite possible avant que Gravity Lapse revienne."}
+  ]
+}
+];
+
+let cur=0, curTab=0;
+function show(i){cur=i;curTab=0;document.querySelectorAll('.nb').forEach((b,j)=>b.classList.toggle('on',j===i));render();}
+function showTab(i){curTab=i;document.querySelectorAll('.stab').forEach((b,j)=>b.classList.toggle('on',j===i));renderTab();}
+function renderTab(){
+  const tc=DATA[cur].tc[curTab];
+  document.getElementById('tc').innerHTML=`<div class="slabel">${tc.title}</div>
+  <div class="mlist">${tc.items.map(m=>`<div class="mitem"><div class="mdot ${m.c}"></div><span>${m.t}</span></div>`).join('')}</div>
+  ${tc.warn?`<div class="warn">⚠ ${tc.warn}</div>`:''}
+  ${tc.danger?`<div class="danger">⛔ ${tc.danger}</div>`:''}
+  ${tc.tip?`<div class="tip">💡 ${tc.tip}</div>`:''}`;
+}
+function render(){
+  const b=DATA[cur]; const leg=LEGENDS[cur]; const dc=['d1','d2','d3'][b.diff-1];
+  document.getElementById('content').innerHTML=`
+  <div class="card">
+    <div class="hdr">
+      <div class="hico">${b.ico}</div>
+      <div class="htxt"><div class="hname">${b.name}</div><div class="hsub">${b.sub}</div></div>
+      <div class="dbadge ${dc}">${b.dlabel}</div>
+    </div>
+    <div class="body">
+      <div class="statrow">${b.stats.map(s=>`<div class="stat"><div class="sval">${s.v}</div><div class="slbl2">${s.l}</div></div>`).join('')}</div>
+      <div class="rolebadges">${b.roles.map(r=>`<span class="rbadge ${r.c}">${r.t}</span>`).join('')}</div>
+      <div>
+        <div class="slabel">Carte de positionnement</div>
+        <div class="mapbox">
+          ${MAPS[cur]}
+          <div class="legend">${leg.map(l=>`<div class="li"><div class="lc" style="background:${l.c}"></div><span style="font-size:10px;color:var(--color-text-secondary)">${l.l}</span></div>`).join('')}</div>
+        </div>
+      </div>
+      <div>
+        <div class="slabel" style="margin-bottom:5px">Stratégie détaillée</div>
+        <div class="stabs">${b.tabs.map((t,i)=>`<button class="stab ${i===0?'on':''}" onclick="showTab(${i})">${t}</button>`).join('')}</div>
+      </div>
+      <div id="tc"></div>
+    </div>
+  </div>`;
+  renderTab();
+}
+show(0);
+</script>
